@@ -182,7 +182,10 @@
   .place-pin.fest .dot { background: var(--pink); }
   .place-pin.done .tag { background: var(--yellow); }
   .place-pin.done .dot { background: var(--orange); }
-  .place-pin:hover .tag { transform: translateY(-2px) scale(1.04); }
+  .place-pin:hover .tag, .place-pin:focus-visible .tag, .place-pin.hot .tag { transform: translateY(-2px) scale(1.04); }
+  /* 이름표에 마우스를 올리면 짝인 명소 그림도 함께 볼록 */
+  .map-box svg [data-spot] { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), filter .2s; }
+  .map-box svg [data-spot].pop { transform: translateY(-5px) scale(1.22); filter: drop-shadow(0 4px 3px rgba(90, 70, 40, .25)); }
   .place-pin.dir-bottom { flex-direction: column-reverse; transform: translate(-50%, -7px); }
   .place-pin.dir-left { flex-direction: row; transform: translate(calc(-100% + 7px), -50%); }
   .place-pin.dir-right { flex-direction: row-reverse; transform: translate(-7px, -50%); }
@@ -785,9 +788,9 @@
         <!-- 대청호 -->
         <path d="M512,52 C548,38 598,52 604,92 C610,128 584,150 556,142 C536,136 528,116 514,104 C496,90 492,62 512,52 Z" fill="#AEDCEB"/>
         <text x="560" y="84" font-size="22" fill="#4C93AC" text-anchor="middle" font-family="Gaegu, sans-serif" font-weight="700">대청호</text>
-        <use href="#lm-boat" x="520" y="96" width="30" height="23"/>
-        <use href="#duck" x="566" y="114" width="18" height="13"/>
-        <use href="#duck" x="584" y="120" width="15" height="11"/>
+        <use href="#lm-boat" x="520" y="96" width="30" height="23" data-spot="f-daecheong"/>
+        <use href="#duck" x="566" y="114" width="18" height="13" data-spot="f-daecheong"/>
+        <use href="#duck" x="584" y="120" width="15" height="11" data-spot="f-daecheong"/>
 
         <!-- 다섯 구: 파스텔 면 + 물방울 무늬 + 흰 틈 -->
         <use href="#gu-yuseong" fill="#CFE9BC"/>
@@ -807,36 +810,36 @@
 
         <!-- 구마다 명소 그림 (이름표와 겹치지 않는 자리) -->
         <!-- 유성구: 한빛탑, 국립중앙과학관, 유성 온천, 마을 -->
-        <use href="#lm-hanbit" x="226" y="28" width="36" height="112"/>
+        <use href="#lm-hanbit" x="226" y="28" width="36" height="112" data-spot="expo f-bread"/>
         <use href="#tree-tall" x="206" y="96" width="18" height="44"/>
         <use href="#tree-round" x="262" y="104" width="22" height="30"/>
-        <use href="#lm-science" x="102" y="166" width="86" height="64"/>
+        <use href="#lm-science" x="102" y="166" width="86" height="64" data-spot="science"/>
         <use href="#tree-tall" x="92" y="196" width="16" height="38"/>
         <use href="#house" x="122" y="372" width="30" height="26"/>
         <use href="#house" x="150" y="384" width="24" height="20"/>
-        <use href="#lm-onsen" x="56" y="352" width="58" height="48"/>
+        <use href="#lm-onsen" x="56" y="352" width="58" height="48" data-spot="f-onchun"/>
         <use href="#tree-yellow" x="68" y="404" width="22" height="30"/>
         <use href="#tree-round" x="128" y="412" width="22" height="30"/>
         <use href="#bush" x="58" y="300" width="34" height="16"/>
         <!-- 대덕구: 계족산 황톳길, 동춘당 -->
-        <use href="#lm-gyejok" x="274" y="104" width="62" height="44"/>
-        <use href="#lm-hanokpond" x="292" y="222" width="54" height="36"/>
+        <use href="#lm-gyejok" x="274" y="104" width="62" height="44" data-spot="gyejok"/>
+        <use href="#lm-hanokpond" x="292" y="222" width="54" height="36" data-spot="dongchun"/>
         <use href="#tree-tall" x="398" y="120" width="16" height="38"/>
         <use href="#tree-round" x="364" y="182" width="22" height="30"/>
         <!-- 동구: 대동하늘공원 풍차, 대전역, 상소동 돌탑 -->
-        <use href="#lm-hillmill" x="420" y="182" width="68" height="68"/>
-        <use href="#lm-station" x="362" y="376" width="62" height="48"/>
+        <use href="#lm-hillmill" x="420" y="182" width="68" height="68" data-spot="daedong"/>
+        <use href="#lm-station" x="362" y="376" width="62" height="48" data-spot="f-dongrak"/>
         <use href="#house" x="386" y="290" width="26" height="22"/>
         <use href="#tree-yellow" x="420" y="286" width="20" height="28"/>
-        <use href="#lm-stonetower" x="320" y="560" width="34" height="38"/>
+        <use href="#lm-stonetower" x="320" y="560" width="34" height="38" data-spot="sangso"/>
         <use href="#tree-tall" x="392" y="500" width="16" height="38"/>
         <!-- 중구: 오월드 관람차, 뿌리공원 -->
-        <use href="#lm-ferris" x="274" y="326" width="46" height="52"/>
-        <use href="#lm-ppuri" x="260" y="500" width="54" height="50"/>
+        <use href="#lm-ferris" x="274" y="326" width="46" height="52" data-spot="oworld"/>
+        <use href="#lm-ppuri" x="260" y="500" width="54" height="50" data-spot="ppuri f-hyo"/>
         <use href="#tree-round" x="318" y="440" width="22" height="30"/>
         <!-- 서구: 한밭수목원, 장태산 메타세쿼이아, 마을 -->
-        <use href="#lm-arboretum" x="176" y="346" width="62" height="46"/>
-        <use href="#lm-forest" x="94" y="496" width="58" height="58"/>
+        <use href="#lm-arboretum" x="176" y="346" width="62" height="46" data-spot="hanbat f-art"/>
+        <use href="#lm-forest" x="94" y="496" width="58" height="58" data-spot="jangtae"/>
         <use href="#house" x="196" y="432" width="26" height="22"/>
         <use href="#house" x="206" y="452" width="22" height="19"/>
         <use href="#tree-yellow" x="214" y="490" width="20" height="28"/>
@@ -885,7 +888,6 @@
       </svg>
       <div id="pins"></div>
     </div>
-    <span class="map-note">지도 모양: 통계청 행정구역 경계(2013)를 단순하게 옮겨 그림</span>
   </div>
   <svg class="forest" data-forest="22" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </main>
@@ -1180,10 +1182,19 @@ function renderHome() {
       '</span><span></span></span><span class="stem"></span><span class="dot"></span>';
     b.querySelector('.tag span:last-child').textContent = p.short || p.name;
     b.addEventListener('click', function () { startQuiz(p.id); });
+    ['mouseenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { popArt(p.id, true); }); });
+    ['mouseleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { popArt(p.id, false); }); });
     box.appendChild(b);
   });
   renderMiniStamps();
 }
+// 이름표에 마우스를 올리면 짝인 명소 그림도 볼록 (data-spot 에 장소ID)
+function popArt(id, on) {
+  document.querySelectorAll('.map-box svg [data-spot]').forEach(function (el) {
+    if ((' ' + el.getAttribute('data-spot') + ' ').indexOf(' ' + id + ' ') >= 0) el.classList.toggle('pop', on);
+  });
+}
+
 // 명소 그림 이름(시트 '그림' 칸) → 그림 조각
 var ART = {
   '한빛탑': 'lm-expo', '과학관': 'lm-science', '수목원': 'lm-arboretum', '메타세쿼이아': 'lm-forest',
