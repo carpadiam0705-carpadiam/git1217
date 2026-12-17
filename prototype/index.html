@@ -66,15 +66,7 @@
   .card { background: #fff; border-radius: 30px; box-shadow: var(--shadow); }
   .hand { font-family: var(--font-hand); font-weight: 700; }
   .quote { font-family: var(--font-hand); font-weight: 700; color: var(--ink-soft); }
-  /* 손글씨를 더 두껍게: 글자색과 같은 얇은 테두리를 덧그림 */
-  .hand, .quote, .btn, .brand, .passport span, .map-tab, .place-title, .progress,
-  .feedback .msg, .study h3, .stamp-card h2, .place-pin .tag, .home-hint {
-    -webkit-text-stroke: .045em currentColor; paint-order: stroke fill;
-  }
-  /* 지도 화면: 굵게 표시한 글자(대전·탐험·구 이름) 말고는 모두 보통 굵기 */
-  #topbar .brand, #topbar .passport span, #topbar .greet, #topbar .greet b, #screen-home .map-tab .cnt, #screen-home .map-tab, #screen-home .home-hint, #screen-home .place-pin .tag {
-    font-weight: 400; -webkit-text-stroke: 0;
-  }
+  /* 손글씨는 기본 굵기(Gaegu 700). 선생님이 굵게 해 달라고 한 글자만 data-thick 표시 → 같은 색 테두리로 더 두껍게 */
   svg text.thick { stroke-width: 1.3px; stroke-linejoin: round; paint-order: stroke fill; }
   .quote::before { content: '“'; } .quote::after { content: '”'; }
 
@@ -792,7 +784,7 @@
         <use href="#mountain" x="2" y="380" width="56" height="28"/>
         <!-- 대청호 -->
         <path d="M512,52 C548,38 598,52 604,92 C610,128 584,150 556,142 C536,136 528,116 514,104 C496,90 492,62 512,52 Z" fill="#AEDCEB"/>
-        <text x="560" y="84" font-size="22" fill="#4C93AC" text-anchor="middle" font-family="Gaegu, sans-serif" font-weight="400">대청호</text>
+        <text x="560" y="84" font-size="22" fill="#4C93AC" text-anchor="middle" font-family="Gaegu, sans-serif" font-weight="700">대청호</text>
         <use href="#lm-boat" x="520" y="96" width="30" height="23"/>
         <use href="#duck" x="566" y="114" width="18" height="13"/>
         <use href="#duck" x="584" y="120" width="15" height="11"/>
@@ -811,7 +803,7 @@
           <path stroke-width="8" d="M142,556 C150,500 170,440 183,395 C190,360 192,330 194,318 C204,295 212,280 221,271 C232,262 242,258 252,257 C265,250 275,240 282,233 C280,210 270,190 267,166 C268,140 278,118 283,100"/>
           <path stroke-width="6" d="M344,575 C330,540 318,520 316,499 C310,470 306,440 305,413 C305,390 306,370 305,356 C303,335 300,315 298,299 C294,280 290,265 286,252"/>
         </g>
-        <text x="150" y="455" font-size="18" fill="#4C93AC" font-family="Gaegu, sans-serif" font-weight="400" transform="rotate(-70 150 455)">갑천</text>
+        <text x="150" y="455" font-size="18" fill="#4C93AC" font-family="Gaegu, sans-serif" font-weight="700" transform="rotate(-70 150 455)">갑천</text>
 
         <!-- 구마다 명소 그림 (이름표와 겹치지 않는 자리) -->
         <!-- 유성구: 한빛탑, 국립중앙과학관, 유성 온천, 마을 -->
@@ -859,7 +851,7 @@
           <text x="165" y="494">서구</text>
         </g>
         <!-- 따옴표 달린 한 줄 소개 -->
-        <g font-family="Gaegu, sans-serif" font-weight="400" text-anchor="middle" pointer-events="none">
+        <g font-family="Gaegu, sans-serif" font-weight="700" text-anchor="middle" pointer-events="none">
           <text x="100" y="58" font-size="20" fill="#8C7B6B">“과학과 온천의 고장”</text><text x="100" y="78" font-size="16" fill="#B5A693">유성구</text>
           <text x="566" y="214" font-size="20" fill="#8C7B6B">“대청호와 계족산”</text><text x="566" y="234" font-size="16" fill="#B5A693">대덕구</text>
           <text x="566" y="276" font-size="20" fill="#8C7B6B">“대전역이 있어요”</text><text x="566" y="296" font-size="16" fill="#B5A693">동구</text>
@@ -867,7 +859,7 @@
           <text x="250" y="612" font-size="20" fill="#8C7B6B">“대전의 옛 중심가”</text><text x="250" y="632" font-size="16" fill="#B5A693">중구</text>
         </g>
         <!-- 손글씨 큰 제목 -->
-        <g font-family="Gaegu, sans-serif" font-weight="400" fill="#4B3B2F" pointer-events="none">
+        <g font-family="Gaegu, sans-serif" font-weight="700" fill="#4B3B2F" pointer-events="none">
           <text x="486" y="400" font-size="26" fill="#8C7B6B">우리 고장</text>
           <text x="476" y="468" font-size="72" font-weight="700" data-thick>대전</text>
           <text x="522" y="534" font-size="60" font-weight="700" transform="rotate(5 522 534)" data-thick>탐험</text>
@@ -929,8 +921,8 @@
         <circle cx="100" cy="100" r="90" fill="#FFF3C9" stroke="#F2A05E" stroke-width="7"/>
         <circle cx="100" cy="100" r="76" fill="none" stroke="#F2A05E" stroke-width="2.5" stroke-dasharray="5 7"/>
         <path d="M100 38 l11 24 26 3 -19 17 5 26 -23 -13 -23 13 5 -26 -19 -17 26 -3z" fill="#F8C945" stroke="#F2A05E" stroke-width="4" stroke-linejoin="round"/>
-        <text x="100" y="138" text-anchor="middle" font-size="21" fill="#B4642A" font-family="Gaegu, sans-serif" font-weight="700" id="stamp-place" data-thick>엑스포과학공원</text>
-        <text x="100" y="160" text-anchor="middle" font-size="17" fill="#B4642A" font-family="Gaegu, sans-serif" font-weight="700" data-thick>탐험 완료</text>
+        <text x="100" y="138" text-anchor="middle" font-size="21" fill="#B4642A" font-family="Gaegu, sans-serif" font-weight="700" id="stamp-place">엑스포과학공원</text>
+        <text x="100" y="160" text-anchor="middle" font-size="17" fill="#B4642A" font-family="Gaegu, sans-serif" font-weight="700">탐험 완료</text>
       </svg>
     </div>
     <p>오른쪽 위 <b>내 여권 지도</b>에 도장이 찍혔어요.</p>
