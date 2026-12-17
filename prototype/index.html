@@ -184,7 +184,7 @@
   .place-pin.done .dot { background: var(--orange); }
   .place-pin:hover .tag, .place-pin:focus-visible .tag, .place-pin.hot .tag { transform: translateY(-2px) scale(1.04); }
   /* 이름표에 마우스를 올리면 짝인 명소 그림도 함께 볼록 */
-  .map-box svg [data-spot] { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), filter .2s; }
+  .map-box svg [data-spot] { transform-box: view-box; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), filter .2s; }
   .map-box svg [data-spot].pop { transform: translateY(-5px) scale(1.22); filter: drop-shadow(0 4px 3px rgba(90, 70, 40, .25)); }
   .place-pin.dir-bottom { flex-direction: column-reverse; transform: translate(-50%, -7px); }
   .place-pin.dir-left { flex-direction: row; transform: translate(calc(-100% + 7px), -50%); }
@@ -1191,6 +1191,10 @@ function renderHome() {
 // 이름표에 마우스를 올리면 짝인 명소 그림도 볼록 (data-spot 에 장소ID)
 function popArt(id, on) {
   document.querySelectorAll('.map-box svg [data-spot]').forEach(function (el) {
+    if (!el.style.transformOrigin) { // 그림 아래 가운데를 기준으로 위로 볼록
+      var b = el.getBBox();
+      el.style.transformOrigin = (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px';
+    }
     if ((' ' + el.getAttribute('data-spot') + ' ').indexOf(' ' + id + ' ') >= 0) el.classList.toggle('pop', on);
   });
 }
