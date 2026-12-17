@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <?!= include('style'); ?>
+</head>
+<body>
+
+<!-- ===== 공통 그림 ===== -->
+<svg class="sprites" aria-hidden="true">
+  <defs>
+    <symbol id="tree" viewBox="0 0 60 90">
+      <rect x="26" y="56" width="8" height="32" rx="3" fill="#A0703F"/>
+      <circle cx="30" cy="32" r="24" fill="#5FB653"/>
+      <circle cx="16" cy="46" r="14" fill="#4FA548"/>
+      <circle cx="44" cy="46" r="14" fill="#6CC25E"/>
+      <circle cx="22" cy="22" r="7" fill="#8AD67A"/>
+      <circle cx="20" cy="44" r="4" fill="#F4865B"/><circle cx="40" cy="36" r="4" fill="#F4865B"/><circle cx="32" cy="52" r="4" fill="#F4865B"/>
+    </symbol>
+    <symbol id="pine" viewBox="0 0 60 90">
+      <rect x="26" y="66" width="8" height="22" rx="3" fill="#8A5E36"/>
+      <path d="M30 4 L50 34 H40 L54 54 H42 L58 72 H2 L18 54 H6 L20 34 H10 Z" fill="#3E9150" stroke="#2F7A40" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="bush" viewBox="0 0 80 40">
+      <circle cx="20" cy="28" r="16" fill="#6CC25E"/>
+      <circle cx="42" cy="22" r="20" fill="#5FB653"/>
+      <circle cx="62" cy="28" r="15" fill="#8AD67A"/>
+      <rect x="4" y="28" width="72" height="12" fill="#5FB653"/>
+      <circle cx="30" cy="20" r="3.5" fill="#fff"/><circle cx="52" cy="26" r="3.5" fill="#FFD866"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24">
+      <path d="M3 21 C3 9 11 3 21 3 C21 13 15 21 3 21 Z" fill="currentColor"/>
+      <path d="M4 20 L17 7" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="friend-b" viewBox="0 0 84 98">
+      <ellipse cx="42" cy="94" rx="24" ry="4" fill="#000" opacity=".1"/>
+      <path d="M22 54 h40 a8 8 0 0 1 8 8 v22 h-56 v-22 a8 8 0 0 1 8 -8z" fill="#7FB8E8"/>
+      <rect x="28" y="84" width="10" height="10" rx="3" fill="#6B4F35"/>
+      <rect x="46" y="84" width="10" height="10" rx="3" fill="#6B4F35"/>
+      <circle cx="42" cy="34" r="21" fill="#FFD9B5"/>
+      <path d="M19 36 q0 -27 23 -27 q23 0 23 27 q0 14 -4 20 l-2 -22 q-17 4 -34 0 l-2 22 q-4 -6 -4 -20z" fill="#4A2E1E"/>
+      <path d="M30 10 q12 -8 24 0 q-12 -2 -24 0z" fill="#F6D13D"/>
+      <ellipse cx="35" cy="37" rx="2.8" ry="3.4" fill="#4A3A2C"/><ellipse cx="49" cy="37" rx="2.8" ry="3.4" fill="#4A3A2C"/>
+      <path d="M37 45 q5 4 10 0" stroke="#4A3A2C" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="29" cy="43" r="4" fill="#FF9F8A" opacity=".6"/><circle cx="55" cy="43" r="4" fill="#FF9F8A" opacity=".6"/>
+      <path d="M14 62 l-8 -14" stroke="#FFD9B5" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="explorer" viewBox="0 0 120 140">
+      <ellipse cx="60" cy="134" rx="34" ry="5" fill="#000" opacity=".1"/>
+      <rect x="28" y="72" width="22" height="34" rx="9" fill="#F59A3B"/>
+      <path d="M36 70 h48 a10 10 0 0 1 10 10 v34 a8 8 0 0 1 -8 8 h-52 a8 8 0 0 1 -8 -8 v-34 a10 10 0 0 1 10 -10z" fill="#2FBFA8"/>
+      <path d="M48 70 l12 14 l12 -14" fill="#fff"/>
+      <rect x="44" y="120" width="12" height="12" rx="4" fill="#6B4F35"/>
+      <rect x="64" y="120" width="12" height="12" rx="4" fill="#6B4F35"/>
+      <circle cx="60" cy="46" r="27" fill="#FFD9B5"/>
+      <ellipse cx="50" cy="48" rx="3.6" ry="4.4" fill="#4A3A2C"/>
+      <ellipse cx="70" cy="48" rx="3.6" ry="4.4" fill="#4A3A2C"/>
+      <path d="M53 58 q7 6 14 0" stroke="#4A3A2C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="42" cy="56" r="5" fill="#FF9F8A" opacity=".6"/>
+      <circle cx="78" cy="56" r="5" fill="#FF9F8A" opacity=".6"/>
+      <path d="M22 34 q38 -14 76 0 q-6 7 -38 7 q-32 0 -38 -7z" fill="#E8C066"/>
+      <path d="M37 32 q23 -34 46 0z" fill="#F6D13D"/>
+      <rect x="37" y="26" width="46" height="7" rx="3.5" fill="#F59A3B"/>
+      <circle cx="97" cy="86" r="9" fill="#FFD9B5"/>
+      <path d="M92 80 l16 -22" stroke="#96653A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M100 46 l16 4 -4 12 -16 -4z" fill="#F6D13D" stroke="#96653A" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===================== 화면 1: 입장 (3단계) ===================== -->
+<section id="screen-entry" hidden>
+  <div class="entry-sky">
+    <span class="cloud" style="width:120px;height:34px;left:8%;top:40px"></span>
+    <span class="cloud" style="width:90px;height:26px;right:12%;top:70px"></span>
+    <span class="cloud" style="width:150px;height:40px;right:30%;top:150px;opacity:.7"></span>
+    <div class="sign-wrap">
+      <span class="sign-sub">우리 고장 대전을 탐험해요!</span>
+      <h1 class="wood entry-sign">대전 탐험 여권</h1>
+      <div class="posts" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="bunting" aria-hidden="true" style="background-color:var(--sky-light)"></div>
+  <div class="entry-main">
+    <svg class="sticker bob entry-char" aria-hidden="true"><use href="#explorer"/></svg>
+    <svg class="sticker bob entry-friend" aria-hidden="true" style="animation-delay:-1.2s"><use href="#friend-b"/></svg>
+    <form class="bubble entry-card" id="entry-form" autocomplete="off">
+      <label for="name-input"><svg width="24" height="24" style="color:var(--grass-deep)" aria-hidden="true"><use href="#leaf"/></svg>탐험가 이름을 적어 주세요</label>
+      <input id="name-input" class="text-input" type="text" maxlength="12" placeholder="예) 홍길동">
+      <button class="pill" id="start-btn" type="submit" disabled>탐험 시작하기 ▶</button>
+      <p class="entry-note">이름은 이 화면을 쓰는 동안만 기억해요.</p>
+    </form>
+  </div>
+  <div class="ground">
+    <svg class="forest" data-forest="18" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- ===================== 상단 바 (입장 뒤 모든 화면) ===================== -->
+<div class="topbar-wrap" id="topbar" hidden>
+  <header class="topbar">
+    <div class="wood brand">대전 탐험 여권</div>
+    <div class="greet"><b id="greet-name"></b> 탐험가님, 오늘은 어디로 가 볼까요?</div>
+    <!-- 4단계: 여기에 오른쪽 위 미니 지도(내 여권 · 홈)가 들어옵니다 -->
+  </header>
+  <div class="bunting" aria-hidden="true"></div>
+</div>
+
+<!-- ===================== 화면 2: 홈 (4단계에서 큰 지도로 바뀝니다) ===================== -->
+<main id="screen-home" hidden>
+  <div class="home-wrap">
+    <div class="bubble home-temp">
+      <h2 class="title-2"><small>반가워요,</small><strong><em id="home-name"></em> 탐험가님!</strong></h2>
+      <p>입장 성공! 다음 단계에서 이곳에 <b>대전 그림 지도</b>가 생겨요.</p>
+      <button class="text-btn" id="rename-btn" type="button">이름을 잘못 썼나요? 다시 쓰기</button>
+    </div>
+  </div>
+  <div class="ground">
+    <svg class="forest" data-forest="22" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </div>
+</main>
+
+<?!= include('script'); ?>
+</body>
+</html>

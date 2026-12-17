@@ -1,0 +1,88 @@
+<!-- script.html : 화면 동작(JavaScript) -->
+<script>
+var $ = function (id) { return document.getElementById(id); };
+
+// ===================== 기억 장소 (sessionStorage: 이 탭을 쓰는 동안만) =====================
+// 학교 기기 설정에 따라 저장이 막혀 있어도 앱이 멈추지 않도록, 막히면 메모리에만 기억해요.
+var memory = {};
+var store = {
+  get: function (key) {
+    try { return window.sessionStorage.getItem(key); } catch (e) { return memory[key] || null; }
+  },
+  set: function (key, value) {
+    try { window.sessionStorage.setItem(key, value); } catch (e) { memory[key] = value; }
+  },
+  remove: function (key) {
+    try { window.sessionStorage.removeItem(key); } catch (e) { delete memory[key]; }
+  }
+};
+
+// ===================== 상태 =====================
+var state = {
+  name: store.get('dj_name') || ''
+};
+
+// ===================== 화면 전환 =====================
+var SCREENS = ['entry', 'home'];
+function show(screen) {
+  SCREENS.forEach(function (s) { $('screen-' + s).hidden = (s !== screen); });
+  $('topbar').hidden = (screen === 'entry');
+  window.scrollTo(0, 0);
+  if (screen === 'home') renderHome();
+  if (screen === 'entry') {
+    $('name-input').value = state.name;
+    updateStartButton();
+    $('name-input').focus();
+  }
+}
+
+// ===================== 화면 1: 입장 =====================
+function cleanName(raw) {
+  return String(raw).normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+function updateStartButton() {
+  $('start-btn').disabled = cleanName($('name-input').value) === '';
+}
+$('name-input').addEventListener('input', updateStartButton);
+$('entry-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = cleanName($('name-input').value);
+  if (!name) return;                 // 빈 이름이면 시작하지 않음
+  state.name = name;
+  store.set('dj_name', name);
+  show('home');
+});
+
+// ===================== 화면 2: 홈 (4단계에서 큰 지도로 바뀜) =====================
+function renderHome() {
+  $('greet-name').textContent = state.name;
+  $('home-name').textContent = state.name;
+}
+$('rename-btn').addEventListener('click', function () {
+  show('entry');
+});
+
+// ===================== 바닥 숲 그리기 =====================
+function drawForests() {
+  document.querySelectorAll('svg[data-forest]').forEach(function (svg) {
+    var n = +svg.getAttribute('data-forest'), W = 1200, H = 120, html = '';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    html += '<path d="M0 ' + (H - 16) + ' Q300 ' + (H - 44) + ' 600 ' + (H - 20) + ' T1200 ' + (H - 26) + ' V' + H + ' H0Z" fill="#6DB45F"/>';
+    for (var i = 0; i < n; i++) {
+      var size = 54 + ((i * 37) % 44);
+      var x = (i / n) * W + ((i * 53) % 30) - 15;
+      var kind = (i % 3 === 0) ? 'pine' : (i % 5 === 0 ? 'bush' : 'tree');
+      var w = kind === 'bush' ? size * 1.2 : size * 0.66;
+      var h = kind === 'bush' ? size * 0.6 : size;
+      html += '<use href="#' + kind + '" x="' + x + '" y="' + (H - h - 8) + '" width="' + w + '" height="' + h + '"/>';
+    }
+    html += '<rect y="' + (H - 12) + '" width="' + W + '" height="12" fill="#4E9A47"/>';
+    svg.innerHTML = html;
+  });
+}
+
+// ===================== 시작 =====================
+drawForests();
+// 새로고침해도 이름이 기억돼 있으면 바로 홈으로
+show(state.name ? 'home' : 'entry');
+</script>
