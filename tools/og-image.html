@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family:'Jalnan'; src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff'); }
+html,body{margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#FBF7EF;position:relative;font-family:'Jua',sans-serif}
+.sprites{position:absolute;width:0;height:0}
+.scene{position:absolute;right:-80px;top:-6px;width:740px;height:651px}
+.left{position:absolute;left:60px;top:0;bottom:0;width:480px;display:flex;flex-direction:column;justify-content:center}
+.sub{font-family:'Jalnan';color:#EF8FA3;font-size:24px;margin-bottom:18px;white-space:nowrap}
+.t{font-family:'Jalnan';line-height:1.02;text-shadow:0 5px 0 #fff}
+.t i{font-style:normal;display:inline-block}
+.l1{font-size:96px;color:#5BAE6E} .l2{font-size:112px;color:#E26C9C}
+.l1 i:nth-child(1),.l2 i:nth-child(1){transform:rotate(-8deg)}
+.l1 i:nth-child(2),.l2 i:nth-child(2){transform:rotate(5deg) translateY(-.06em)}
+.l1 i:nth-child(3){transform:rotate(-6deg) translateY(.08em)}
+.l1 i:nth-child(4){transform:rotate(7deg) translateY(-.06em)}
+.desc{margin-top:26px;font-family:'Jua';font-size:27px;color:#4B3B2F;line-height:1.45}
+.chips{margin-top:22px;display:flex;gap:10px}
+.chips span{background:#fff;border-radius:999px;padding:8px 16px;font-size:20px;white-space:nowrap;color:#3F8F57;box-shadow:0 4px 12px rgba(110,90,60,.12)}
+.chips span:nth-child(2){color:#D4677F} .chips span:nth-child(3){color:#C98A1E}
+</style></head><body>
+<svg class="sprites" aria-hidden="true">
+  <defs>
+    <!-- 길쭉한 둥근 나무 -->
+    <symbol id="tree-tall" viewBox="0 0 40 90">
+      <rect x="17" y="52" width="6" height="36" rx="3" fill="#8C6A4E"/>
+      <rect x="2" y="2" width="36" height="60" rx="18" fill="#5BAE6E"/>
+    </symbol>
+    <!-- 동그란 나무 -->
+    <symbol id="tree-round" viewBox="0 0 50 70">
+      <rect x="22" y="38" width="6" height="30" rx="3" fill="#8C6A4E"/>
+      <circle cx="25" cy="25" r="23" fill="#7BC47F"/>
+    </symbol>
+    <!-- 노란 동그란 나무 -->
+    <symbol id="tree-yellow" viewBox="0 0 50 70">
+      <rect x="22" y="38" width="6" height="30" rx="3" fill="#8C6A4E"/>
+      <circle cx="25" cy="25" r="23" fill="#F8C945"/>
+    </symbol>
+    <!-- 풀숲 -->
+    <symbol id="bush" viewBox="0 0 70 34">
+      <path d="M2 34 C2 18 12 10 24 12 C28 2 46 0 52 10 C62 8 70 18 68 34 Z" fill="#6DBE76"/>
+    </symbol>
+    <!-- ===== 대전 명소 (직접 그린 단순한 그림) ===== -->
+    <!-- 한빛탑 (엑스포과학공원) -->
+    <symbol id="lm-hanbit" viewBox="0 0 60 160">
+      <!-- 실제 모습: 뾰족하게 솟은 흰 첨탑 + 아래쪽 1/3 높이의 넓은 원반 전망대 -->
+      <path d="M22 160 L24 104 L36 104 L38 160 Z" fill="#E3E9EE"/>
+      <path d="M30 104 L36 104 L38 160 L30 160 Z" fill="#C7D2DA"/>
+      <rect x="27.5" y="120" width="5" height="40" fill="#7FA8C9"/>
+      <path d="M25 106 L30 0 L35 106 Z" fill="#F1F4F6"/>
+      <path d="M30 0 L35 106 L30 106 Z" fill="#CDD6DD"/>
+      <path d="M27.6 50 L32.4 50 M27 66 L33 66 M26.5 82 L33.5 82" stroke="#9FB2C1" stroke-width="1.6"/>
+      <ellipse cx="30" cy="105" rx="29" ry="7" fill="#A9BDCB"/>
+      <ellipse cx="30" cy="102" rx="29" ry="5" fill="#E6EDF1"/>
+      <path d="M3 106 Q30 114 57 106" stroke="#7E98AA" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+      <rect x="17" y="156" width="26" height="4" rx="2" fill="#B9B2A6"/>
+    </symbol>
+    <!-- 풍차 (대동하늘공원) -->
+    <symbol id="lm-windmill" viewBox="0 0 60 84">
+      <path d="M20 84 L23 36 L37 36 L40 84 Z" fill="#FFFFFF"/>
+      <path d="M20 84 L21.5 60 L38.5 60 L40 84 Z" fill="#F3EBDD"/>
+      <path d="M20 38 L30 22 L40 38 Z" fill="#E7735E"/>
+      <rect x="26.5" y="70" width="7" height="14" rx="3.5" fill="#B9895E"/>
+      <circle cx="30" cy="50" r="3.2" fill="#AEDCEB"/>
+      <g>
+        <path d="M30 28 L26 2 L34 2 Z" fill="#F8C945"/>
+        <path d="M30 28 L26 2 L34 2 Z" fill="#F8C945" transform="rotate(90 30 28)"/>
+        <path d="M30 28 L26 2 L34 2 Z" fill="#F8C945" transform="rotate(180 30 28)"/>
+        <path d="M30 28 L26 2 L34 2 Z" fill="#F8C945" transform="rotate(270 30 28)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 30 28" to="360 30 28" dur="14s" repeatCount="indefinite"/>
+      </g>
+      <circle cx="30" cy="28" r="3.5" fill="#8C6A4E"/>
+    </symbol>
+    <!-- 둥근 지붕 과학관 (국립중앙과학관) -->
+    <symbol id="lm-dome" viewBox="0 0 80 56">
+      <rect x="4" y="34" width="72" height="22" rx="3" fill="#F3EBDD"/>
+      <path d="M12 36 A28 28 0 0 1 68 36 Z" fill="#AEDCEB"/>
+      <path d="M40 8 L40 36 M26 13 Q32 24 32 36 M54 13 Q48 24 48 36" stroke="#D6EEF5" stroke-width="2" fill="none"/>
+      <rect x="34" y="42" width="12" height="14" rx="6" fill="#5FA9C2"/>
+      <rect x="10" y="42" width="8" height="7" rx="2" fill="#AEDCEB"/><rect x="62" y="42" width="8" height="7" rx="2" fill="#AEDCEB"/>
+    </symbol>
+    <!-- 로켓 -->
+    <symbol id="lm-rocket" viewBox="0 0 26 64">
+      <path d="M13 0 C22 10 22 34 20 46 L6 46 C4 34 4 10 13 0 Z" fill="#FFFFFF"/>
+      <path d="M13 0 C17 5 19 10 20 14 L6 14 C7 10 9 5 13 0 Z" fill="#EF8FA3"/>
+      <circle cx="13" cy="24" r="4.5" fill="#AEDCEB"/>
+      <path d="M6 34 L0 48 L6 46 Z M20 34 L26 48 L20 46 Z" fill="#EF8FA3"/>
+      <path d="M8 46 Q13 64 18 46 Z" fill="#F8C945"/>
+    </symbol>
+    <!-- 한옥 (동춘당) -->
+    <symbol id="lm-hanok" viewBox="0 0 90 52">
+      <rect x="6" y="44" width="78" height="8" rx="2" fill="#D9CBB5"/>
+      <rect x="14" y="25" width="62" height="19" fill="#FBF7EF"/>
+      <rect x="14" y="25" width="4" height="19" fill="#B9895E"/><rect x="33" y="25" width="4" height="19" fill="#B9895E"/>
+      <rect x="53" y="25" width="4" height="19" fill="#B9895E"/><rect x="72" y="25" width="4" height="19" fill="#B9895E"/>
+      <rect x="20" y="29" width="11" height="10" fill="#F5DCCB"/><rect x="39" y="29" width="12" height="15" fill="#E9C9A6"/><rect x="59" y="29" width="11" height="10" fill="#F5DCCB"/>
+      <path d="M0 26 Q10 22 14 13 L76 13 Q80 22 90 26 Q45 19 0 26 Z" fill="#6E7B87"/>
+      <rect x="20" y="8" width="50" height="6" rx="3" fill="#56616B"/>
+    </symbol>
+    <!-- 기차 (대전역) -->
+    <symbol id="lm-train" viewBox="0 0 170 40">
+      <rect x="0" y="36" width="170" height="3" fill="#8C7B6B" opacity=".5"/>
+      <path d="M4 31 L4 13 Q4 5 13 5 L120 5 Q155 5 166 28 L166 31 Z" fill="#FFFFFF"/>
+      <rect x="4" y="21" width="158" height="4" fill="#5FA9C2"/>
+      <path d="M128 9 Q150 10 158 22 L130 22 Z" fill="#AEDCEB"/>
+      <rect x="14" y="10" width="14" height="8" rx="3" fill="#AEDCEB"/><rect x="34" y="10" width="14" height="8" rx="3" fill="#AEDCEB"/>
+      <rect x="54" y="10" width="14" height="8" rx="3" fill="#AEDCEB"/><rect x="74" y="10" width="14" height="8" rx="3" fill="#AEDCEB"/>
+      <rect x="94" y="10" width="14" height="8" rx="3" fill="#AEDCEB"/>
+      <circle cx="24" cy="33" r="4" fill="#6B625A"/><circle cx="44" cy="33" r="4" fill="#6B625A"/>
+      <circle cx="110" cy="33" r="4" fill="#6B625A"/><circle cx="130" cy="33" r="4" fill="#6B625A"/>
+    </symbol>
+    <!-- 다리 (엑스포다리) -->
+    <symbol id="lm-bridge" viewBox="0 0 200 70">
+      <g stroke="#CFC6B8" stroke-width="1.6">
+        <path d="M134 8 L30 57 M134 8 L60 56 M134 8 L90 55 M134 8 L110 55 M134 8 L160 55 M134 8 L180 56 M134 8 L196 57"/>
+      </g>
+      <path d="M122 60 L132 4 L138 4 L130 60 Z" fill="#D6CDBE"/>
+      <path d="M0 56 Q100 50 200 56 L200 63 Q100 57 0 63 Z" fill="#E6DFD2"/>
+    </symbol>
+    <!-- 빵 -->
+    <symbol id="lm-bread" viewBox="0 0 50 32">
+      <path d="M3 28 C1 11 13 3 25 3 C37 3 49 11 47 28 Q25 32 3 28 Z" fill="#E8A65D"/>
+      <path d="M3 28 Q25 32 47 28 L47 30 Q25 34 3 30 Z" fill="#C98642"/>
+      <path d="M15 11 L19 20 M24 9 L27 19 M33 11 L35 20" stroke="#F7D29A" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- 칼국수 -->
+    <symbol id="lm-noodle" viewBox="0 0 50 44">
+      <path d="M17 12 q-4 -5 0 -10 M25 12 q-4 -5 0 -10 M33 12 q-4 -5 0 -10" stroke="#D7CFC2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="25" cy="20" rx="22" ry="5" fill="#F8E3A3"/>
+      <path d="M11 20 q4 -3 8 0 t8 0 t8 0 t8 0" stroke="#EBC56C" stroke-width="2" fill="none"/>
+      <path d="M3 20 L47 20 Q45 42 25 42 Q5 42 3 20 Z" fill="#FFFFFF"/>
+      <path d="M6 28 L44 28" stroke="#EF8FA3" stroke-width="3"/>
+    </symbol>
+    <!-- 관람차 (대전오월드) -->
+    <symbol id="lm-ferris" viewBox="0 0 70 80">
+      <path d="M35 32 L14 80 M35 32 L56 80" stroke="#8C7B6B" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="35" cy="32" r="27" fill="none" stroke="#EF8FA3" stroke-width="3"/>
+      <path d="M35 5 L35 59 M8 32 L62 32 M16 13 L54 51 M54 13 L16 51" stroke="#F3C1CC" stroke-width="1.6"/>
+      <circle cx="35" cy="5" r="5" fill="#F8C945"/><circle cx="62" cy="32" r="5" fill="#5BAE6E"/>
+      <circle cx="35" cy="59" r="5" fill="#AEDCEB"/><circle cx="8" cy="32" r="5" fill="#F2A05E"/>
+      <circle cx="54" cy="13" r="4.5" fill="#AEDCEB"/><circle cx="16" cy="51" r="4.5" fill="#F8C945"/>
+      <circle cx="54" cy="51" r="4.5" fill="#EF8FA3"/><circle cx="16" cy="13" r="4.5" fill="#5BAE6E"/>
+      <circle cx="35" cy="32" r="4" fill="#8C7B6B"/>
+    </symbol>
+    <!-- 메타세쿼이아 (장태산) -->
+    <symbol id="lm-metaseq" viewBox="0 0 20 80">
+      <rect x="8" y="58" width="4" height="22" rx="2" fill="#8C6A4E"/>
+      <path d="M10 0 C16 18 18 44 16 62 L4 62 C2 44 4 18 10 0 Z" fill="#3F8F57"/>
+    </symbol>
+    <!-- 온천 (유성) -->
+    <symbol id="lm-onsen" viewBox="0 0 60 44">
+      <path d="M18 22 q-5 -5 0 -10 t0 -10 M30 22 q-5 -5 0 -10 t0 -10 M42 22 q-5 -5 0 -10 t0 -10" stroke="#E7735E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30" cy="34" rx="28" ry="9" fill="#E6DFD2"/>
+      <ellipse cx="30" cy="33" rx="23" ry="6" fill="#AEDCEB"/>
+    </symbol>
+    <!-- 돌탑 (상소동) -->
+    <symbol id="lm-stones" viewBox="0 0 28 44">
+      <ellipse cx="14" cy="39" rx="13" ry="5" fill="#B9B2A6"/>
+      <ellipse cx="14" cy="30" rx="10" ry="5" fill="#CFC9BE"/>
+      <ellipse cx="14" cy="21" rx="8" ry="4.5" fill="#B9B2A6"/>
+      <ellipse cx="14" cy="13" rx="6" ry="4" fill="#CFC9BE"/>
+      <ellipse cx="14" cy="6" rx="4" ry="3.5" fill="#B9B2A6"/>
+    </symbol>
+    <!-- 성씨 비석 (뿌리공원) -->
+    <symbol id="lm-stele" viewBox="0 0 40 40">
+      <rect x="2" y="32" width="36" height="8" rx="3" fill="#D9CBB5"/>
+      <path d="M6 32 L6 12 Q6 4 14 4 L26 4 Q34 4 34 12 L34 32 Z" fill="#B9B2A6"/>
+      <path d="M13 12 L27 12 M13 18 L27 18 M13 24 L22 24" stroke="#E6DFD2" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <!-- 맨발 발자국 (계족산 황톳길) -->
+    <symbol id="lm-feet" viewBox="0 0 60 30">
+      <path d="M2 24 C16 14 40 30 58 8" stroke="#E2B07D" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <ellipse cx="16" cy="19" rx="2.6" ry="3.6" fill="#B9895E"/><ellipse cx="27" cy="20" rx="2.6" ry="3.6" fill="#B9895E"/>
+      <ellipse cx="38" cy="18" rx="2.6" ry="3.6" fill="#B9895E"/><ellipse cx="48" cy="13" rx="2.6" ry="3.6" fill="#B9895E"/>
+    </symbol>
+    <!-- 배·오리·구름·풍선 -->
+    <symbol id="lm-boat" viewBox="0 0 40 30">
+      <path d="M20 2 L20 20 L34 20 Z" fill="#FFFFFF"/>
+      <path d="M18 6 L18 20 L8 20 Z" fill="#F8C945"/>
+      <path d="M2 21 L38 21 L32 29 L8 29 Z" fill="#F2A05E"/>
+    </symbol>
+    <symbol id="duck" viewBox="0 0 22 16">
+      <ellipse cx="10" cy="11" rx="9" ry="5" fill="#FFFFFF"/>
+      <circle cx="15" cy="5" r="4" fill="#FFFFFF"/>
+      <path d="M18 5 L22 6 L18 7.5 Z" fill="#F2A05E"/>
+      <circle cx="16" cy="4.2" r=".9" fill="#4B3B2F"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 90 34">
+      <path d="M10 32 C0 32 0 18 12 18 C12 6 30 2 38 12 C44 0 66 2 66 16 C80 12 90 24 82 32 Z" fill="#E9F4F7"/>
+    </symbol>
+    <symbol id="balloon" viewBox="0 0 24 48">
+      <path d="M12 30 Q9 38 13 48" stroke="#B3A594" stroke-width="1.2" fill="none"/>
+      <ellipse cx="12" cy="14" rx="11" ry="13" fill="currentColor"/>
+      <path d="M10 27 L14 27 L12 31 Z" fill="currentColor"/>
+      <ellipse cx="8" cy="9" rx="2.5" ry="4" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <!-- 엑스포다리: 빨강·파랑 두 아치 -->
+    <symbol id="lm-expobridge" viewBox="0 0 200 90">
+      <path d="M50 58 L50 78 M70 43 L70 78 M90 36 L90 78 M110 36 L110 78 M130 43 L130 78 M150 58 L150 78" stroke="#D6CDBE" stroke-width="1.4"/>
+      <path d="M30 80 Q100 -10 170 80" stroke="#5B8DD9" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M44 80 Q100 6 156 80" stroke="#E5696B" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="0" y="76" width="200" height="9" rx="2" fill="#E6DFD2"/>
+      <rect x="0" y="74" width="200" height="2.5" fill="#C9BFAF"/>
+    </symbol>
+    <!-- 엑스포과학공원: 한빛탑 + 엑스포다리 -->
+    <symbol id="lm-expo" viewBox="0 0 150 112">
+      <path d="M30 112 C60 100 120 100 150 112 Z" fill="#AEDCEB"/>
+      <use href="#lm-hanbit" x="8" y="0" width="40" height="112"/>
+      <use href="#lm-expobridge" x="40" y="62" width="110" height="50"/>
+    </symbol>
+    <!-- 국립중앙과학관: 둥근 지붕 + 로켓 -->
+    <symbol id="lm-science" viewBox="0 0 150 112">
+      <rect x="6" y="64" width="114" height="48" rx="4" fill="#F3EBDD"/>
+      <path d="M20 66 A43 43 0 0 1 106 66 Z" fill="#AEDCEB"/>
+      <path d="M63 23 L63 66 M42 30 Q50 46 50 66 M84 30 Q76 46 76 66" stroke="#D6EEF5" stroke-width="2.5" fill="none"/>
+      <rect x="54" y="80" width="18" height="32" rx="9" fill="#5FA9C2"/>
+      <rect x="16" y="78" width="16" height="11" rx="3" fill="#AEDCEB"/><rect x="94" y="78" width="16" height="11" rx="3" fill="#AEDCEB"/>
+      <use href="#lm-rocket" x="116" y="16" width="34" height="84"/>
+    </symbol>
+    <!-- 한밭수목원: 유리 온실 + 나무 -->
+    <symbol id="lm-arboretum" viewBox="0 0 150 112">
+      <use href="#tree-tall" x="2" y="22" width="34" height="88"/>
+      <path d="M30 112 L30 72 A42 42 0 0 1 114 72 L114 112 Z" fill="#D8EEF3"/>
+      <path d="M44 66 q8 -16 16 0 q-8 -6 -16 0 M60 56 q10 -14 18 2" fill="#7BC47F"/>
+      <path d="M51 112 L51 46 M72 112 L72 30 M93 112 L93 46 M30 84 L114 84" stroke="#FFFFFF" stroke-width="2.4"/>
+      <use href="#tree-yellow" x="112" y="52" width="38" height="58"/>
+      <rect x="0" y="106" width="150" height="6" rx="3" fill="#A9D99A"/>
+    </symbol>
+    <!-- 장태산: 메타세쿼이아 숲 + 하늘길 -->
+    <symbol id="lm-forest" viewBox="0 0 150 150">
+      <use href="#lm-metaseq" x="4" y="30" width="26" height="120"/>
+      <use href="#lm-metaseq" x="28" y="6" width="30" height="144"/>
+      <use href="#lm-metaseq" x="56" y="22" width="28" height="128"/>
+      <use href="#lm-metaseq" x="84" y="0" width="30" height="150"/>
+      <use href="#lm-metaseq" x="114" y="26" width="28" height="124"/>
+      <path d="M0 96 L150 86" stroke="#C99360" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0 88 L150 78" stroke="#E2B07D" stroke-width="2.4"/>
+      <path d="M20 95 L20 150 M75 90 L75 150 M130 87 L130 150" stroke="#B9895E" stroke-width="3"/>
+    </symbol>
+    <!-- 뿌리공원: 큰 나무 + 성씨 비석 -->
+    <symbol id="lm-ppuri" viewBox="0 0 120 112">
+      <use href="#tree-round" x="26" y="0" width="70" height="98"/>
+      <use href="#lm-stele" x="0" y="58" width="50" height="50"/>
+      <use href="#lm-stele" x="64" y="50" width="56" height="56"/>
+      <circle cx="54" cy="104" r="4" fill="#EF8FA3"/><circle cx="62" cy="106" r="3.5" fill="#F8C945"/>
+    </symbol>
+    <!-- 상소동: 돌탑 숲 -->
+    <symbol id="lm-stonetower" viewBox="0 0 100 112">
+      <use href="#tree-tall" x="70" y="10" width="28" height="70"/>
+      <use href="#lm-stones" x="0" y="46" width="40" height="64"/>
+      <use href="#lm-stones" x="30" y="0" width="52" height="112"/>
+      <use href="#lm-stones" x="70" y="64" width="28" height="44"/>
+    </symbol>
+    <!-- 대동하늘공원: 언덕 위 풍차 -->
+    <symbol id="lm-hillmill" viewBox="0 0 120 120">
+      <path d="M0 120 C20 70 90 64 120 120 Z" fill="#8FCB86"/>
+      <path d="M18 120 l4 -10 4 10 M90 120 l3 -8 3 8" fill="#EF8FA3"/>
+      <rect x="10" y="100" width="22" height="14" rx="2" fill="#F8C945"/><rect x="86" y="104" width="20" height="12" rx="2" fill="#AEDCEB"/>
+      <use href="#lm-windmill" x="30" y="0" width="62" height="88"/>
+    </symbol>
+    <!-- 동춘당: 한옥 + 연못 -->
+    <symbol id="lm-hanokpond" viewBox="0 0 150 100">
+      <use href="#tree-round" x="0" y="10" width="34" height="48"/>
+      <use href="#lm-hanok" x="22" y="0" width="120" height="70"/>
+      <ellipse cx="80" cy="88" rx="62" ry="11" fill="#AEDCEB"/>
+      <ellipse cx="56" cy="86" rx="7" ry="3" fill="#7BC47F"/><ellipse cx="100" cy="90" rx="6" ry="2.6" fill="#7BC47F"/>
+      <circle cx="104" cy="88" r="2.4" fill="#EF8FA3"/>
+    </symbol>
+    <!-- 계족산 황톳길: 산과 맨발 길 -->
+    <symbol id="lm-gyejok" viewBox="0 0 160 112">
+      <path d="M0 112 C20 40 70 8 100 18 C130 28 150 70 160 112 Z" fill="#8FCB86"/>
+      <path d="M26 112 C48 84 92 92 100 62 C106 42 94 32 104 16" stroke="#E8B97E" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <g fill="#A8744A">
+        <ellipse cx="46" cy="96" rx="2.6" ry="3.6"/><ellipse cx="58" cy="90" rx="2.6" ry="3.6"/>
+        <ellipse cx="74" cy="86" rx="2.6" ry="3.6"/><ellipse cx="90" cy="76" rx="2.6" ry="3.6"/>
+        <ellipse cx="99" cy="58" rx="2.4" ry="3.4"/><ellipse cx="100" cy="40" rx="2.4" ry="3.4"/>
+      </g>
+      <use href="#tree-tall" x="118" y="42" width="20" height="48"/>
+      <use href="#tree-tall" x="136" y="56" width="18" height="44"/>
+      <use href="#tree-tall" x="16" y="62" width="18" height="44"/>
+    </symbol>
+    <!-- 대전역 -->
+    <symbol id="lm-station" viewBox="0 0 130 100">
+      <rect x="8" y="40" width="114" height="60" rx="4" fill="#F3EBDD"/>
+      <path d="M0 44 L65 12 L130 44 Z" fill="#5FA9C2"/>
+      <circle cx="65" cy="32" r="9" fill="#FFFFFF"/><path d="M65 26 L65 32 L69 34" stroke="#4B3B2F" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="18" y="54" width="20" height="16" rx="3" fill="#AEDCEB"/><rect x="92" y="54" width="20" height="16" rx="3" fill="#AEDCEB"/>
+      <rect x="50" y="62" width="30" height="38" rx="4" fill="#B9895E"/>
+      <rect x="40" y="46" width="50" height="11" rx="3" fill="#FFFFFF"/>
+      <text x="65" y="55" font-size="9" text-anchor="middle" fill="#4B3B2F" font-family="Noto Sans KR, sans-serif" font-weight="700">대전역</text>
+    </symbol>
+    <!-- 축제: 유성온천(족욕) -->
+    <symbol id="lm-onsenfest" viewBox="0 0 130 100">
+      <path d="M36 50 q-7 -8 0 -16 t0 -16 M60 50 q-7 -8 0 -16 t0 -16 M84 50 q-7 -8 0 -16 t0 -16" stroke="#E7735E" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="62" cy="78" rx="58" ry="18" fill="#E6DFD2"/>
+      <ellipse cx="62" cy="76" rx="48" ry="12" fill="#AEDCEB"/>
+      <path d="M40 66 l0 12 M48 66 l0 12 M76 66 l0 12 M84 66 l0 12" stroke="#FFE1C7" stroke-width="6" stroke-linecap="round"/>
+      <use href="#balloon" x="104" y="6" width="22" height="44" style="color:#F8C945"/>
+    </symbol>
+    <!-- 축제: 효문화뿌리(깃발 행진) -->
+    <symbol id="lm-parade" viewBox="0 0 130 110">
+      <path d="M20 110 L20 8 M64 110 L64 0 M108 110 L108 12" stroke="#8C6A4E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M22 10 L54 14 L46 26 L54 38 L22 36 Z" fill="#E7735E"/>
+      <path d="M66 2 L100 6 L92 18 L100 30 L66 28 Z" fill="#5B8DD9"/>
+      <path d="M110 14 L130 16 L124 26 L130 36 L110 34 Z" fill="#F8C945"/>
+      <use href="#kid-b" x="30" y="56" width="40" height="54"/>
+      <use href="#kid-a" x="74" y="58" width="38" height="52"/>
+    </symbol>
+    <!-- 축제: 동구동락(꼬마전구 + 먹거리 가게) -->
+    <symbol id="lm-stall" viewBox="0 0 140 110">
+      <path d="M0 14 Q70 44 140 14" stroke="#8C7B6B" stroke-width="1.6" fill="none"/>
+      <g><circle cx="16" cy="21" r="4.5" fill="#F8C945"/><circle cx="36" cy="28" r="4.5" fill="#EF8FA3"/><circle cx="56" cy="32" r="4.5" fill="#AEDCEB"/><circle cx="84" cy="32" r="4.5" fill="#F8C945"/><circle cx="104" cy="28" r="4.5" fill="#5BAE6E"/><circle cx="124" cy="21" r="4.5" fill="#EF8FA3"/></g>
+      <rect x="24" y="58" width="92" height="52" rx="4" fill="#FBF7EF"/>
+      <path d="M16 60 L124 60 L114 42 L26 42 Z" fill="#EF8FA3"/>
+      <path d="M44 42 L40 60 M64 42 L62 60 M84 42 L86 60 M104 42 L108 60" stroke="#FFFFFF" stroke-width="7"/>
+      <rect x="24" y="80" width="92" height="8" fill="#E2B07D"/>
+      <use href="#lm-noodle" x="34" y="62" width="24" height="21"/>
+      <use href="#lm-bread" x="70" y="66" width="30" height="19"/>
+    </symbol>
+    <!-- 축제: 서구 아트(이젤·팔레트) -->
+    <symbol id="lm-art" viewBox="0 0 120 112">
+      <path d="M30 112 L52 20 M86 112 L64 20 M58 20 L58 112" stroke="#B9895E" stroke-width="4" stroke-linecap="round"/>
+      <rect x="22" y="24" width="72" height="56" rx="3" fill="#FFFFFF"/>
+      <path d="M28 74 L46 48 L58 62 L70 44 L88 74 Z" fill="#7BC47F"/>
+      <circle cx="76" cy="36" r="7" fill="#F8C945"/>
+      <path d="M84 98 C84 84 110 80 118 92 C122 100 112 108 100 106 C94 112 84 108 84 98 Z" fill="#E9C9A6"/>
+      <circle cx="96" cy="94" r="4" fill="#E7735E"/><circle cx="106" cy="92" r="4" fill="#5B8DD9"/><circle cx="110" cy="100" r="3.6" fill="#F8C945"/>
+    </symbol>
+    <!-- 축제: 대전 빵축제(빵 바구니) -->
+    <symbol id="lm-breadfest" viewBox="0 0 130 100">
+      <use href="#lm-bread" x="8" y="22" width="70" height="44"/>
+      <path d="M70 40 C74 20 104 18 112 34 C120 26 130 40 122 50 C116 60 80 62 70 40 Z" fill="#F2B467"/>
+      <path d="M84 30 L88 46 M98 28 L98 46 M110 34 L106 48" stroke="#C98642" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M4 58 L126 58 L114 98 L16 98 Z" fill="#C99360"/>
+      <path d="M10 70 L120 70 M14 84 L116 84" stroke="#A8744A" stroke-width="3"/>
+    </symbol>
+    <!-- 축제: 대청호물결(물결·배·음표) -->
+    <symbol id="lm-wavefest" viewBox="0 0 140 100">
+      <ellipse cx="70" cy="76" rx="68" ry="22" fill="#AEDCEB"/>
+      <path d="M20 74 q10 -8 20 0 t20 0 M80 84 q10 -8 20 0 t20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <use href="#lm-boat" x="44" y="34" width="54" height="40"/>
+      <path d="M108 14 L108 38 M120 10 L120 34 M108 14 L120 10" stroke="#EF8FA3" stroke-width="3" fill="none"/>
+      <ellipse cx="104" cy="39" rx="5" ry="4" fill="#EF8FA3"/><ellipse cx="116" cy="35" rx="5" ry="4" fill="#EF8FA3"/>
+      <path d="M24 20 L24 40" stroke="#5B8DD9" stroke-width="3"/><ellipse cx="20" cy="41" rx="5" ry="4" fill="#5B8DD9"/>
+    </symbol>
+    <!-- 작은 집 -->
+    <symbol id="house" viewBox="0 0 40 34">
+      <rect x="6" y="14" width="28" height="20" rx="2" fill="#FBF7EF"/>
+      <path d="M2 16 L20 2 L38 16 Z" fill="#E7735E"/>
+      <rect x="16" y="22" width="8" height="12" rx="1.5" fill="#B9895E"/>
+      <rect x="9" y="19" width="5" height="5" rx="1" fill="#AEDCEB"/><rect x="26" y="19" width="5" height="5" rx="1" fill="#AEDCEB"/>
+    </symbol>
+    <!-- 먼 산 -->
+    <symbol id="mountain" viewBox="0 0 100 50">
+      <path d="M0 50 C16 20 30 8 42 8 C54 8 62 26 70 34 C76 24 84 20 92 26 L100 50 Z" fill="#CBE5BE"/>
+      <path d="M20 50 C30 30 40 22 50 22 C62 22 70 38 78 50 Z" fill="#A9D69B"/>
+      <path d="M36 14 C40 10 44 10 48 14 L42 18 Z" fill="#fff" opacity=".7"/>
+    </symbol>
+    <!-- 탐험 친구들 (이 앱을 위해 새로 그린 아이) -->
+    <!-- 탐험하는 여학생: 갈색 양갈래 머리(노란 방울), 노란 옷에 흰 깃, 두 손으로 탐험 여권 스탬프 판을 들고 활짝 웃음 -->
+    <symbol id="explorer-girl" viewBox="0 0 80 100">
+      <ellipse cx="40" cy="97" rx="20" ry="3" fill="#000" opacity=".08"/>
+      <rect x="31" y="82" width="7" height="13" rx="3.5" fill="#5A4A3E"/>
+      <rect x="42" y="82" width="7" height="13" rx="3.5" fill="#5A4A3E"/>
+      <ellipse cx="34" cy="95" rx="5.5" ry="2.6" fill="#E26C9C"/><ellipse cx="46" cy="95" rx="5.5" ry="2.6" fill="#E26C9C"/>
+      <rect x="18" y="48" width="44" height="26" rx="9" fill="#EF8FA3"/>
+      <path d="M24 56 Q24 46 40 46 Q56 46 56 56 L58 86 L22 86 Z" fill="#F8D04A"/>
+      <path d="M33 47 Q36 54 40 49 Q44 54 47 47 Z" fill="#FFFFFF"/>
+      <path d="M27 52 L21 68" stroke="#F8D04A" stroke-width="7" stroke-linecap="round"/>
+      <path d="M53 52 L59 68" stroke="#F8D04A" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="19" cy="34" r="7" fill="#7A4A2A"/><circle cx="61" cy="34" r="7" fill="#7A4A2A"/>
+      <circle cx="23" cy="28" r="2.6" fill="#F8C945"/><circle cx="57" cy="28" r="2.6" fill="#F8C945"/>
+      <circle cx="40" cy="31" r="16" fill="#FFE3CC"/>
+      <circle cx="24.5" cy="33" r="3.2" fill="#FFD6BA"/><circle cx="55.5" cy="33" r="3.2" fill="#FFD6BA"/>
+      <path d="M24 31 Q22 13 40 13 Q58 13 56 31 Q53 22 47 23 Q44 19 40 22 Q35 19 32 23 Q27 22 24 31 Z" fill="#7A4A2A"/>
+      <path d="M33 31 q2.5 -3 5 0 M42 31 q2.5 -3 5 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M36 36 Q40 43 44 36 Z" fill="#E8604E"/>
+      <circle cx="30" cy="37" r="3" fill="#F7A49A" opacity=".75"/><circle cx="50" cy="37" r="3" fill="#F7A49A" opacity=".75"/>
+      <use href="#passport-board" x="20" y="56" width="40" height="28" transform="rotate(-4 40 70)"/>
+      <circle cx="21" cy="70" r="4.2" fill="#FFE3CC"/><circle cx="59" cy="70" r="4.2" fill="#FFE3CC"/>
+    </symbol>
+    <!-- 탐험하는 남학생: 단정한 일자 앞머리, 민트 줄무늬 옷, 한 손엔 탐험 여권 스탬프 판, 한 손은 번쩍 -->
+    <symbol id="explorer-boy" viewBox="0 0 80 100">
+      <defs><clipPath id="boy-shirt"><path d="M24 56 Q24 46 40 46 Q56 46 56 56 L58 86 L22 86 Z"/></clipPath></defs>
+      <ellipse cx="40" cy="97" rx="20" ry="3" fill="#000" opacity=".08"/>
+      <rect x="31" y="82" width="7" height="13" rx="3.5" fill="#3E4A5E"/>
+      <rect x="42" y="82" width="7" height="13" rx="3.5" fill="#3E4A5E"/>
+      <ellipse cx="34" cy="95" rx="5.5" ry="2.6" fill="#6B4B35"/><ellipse cx="46" cy="95" rx="5.5" ry="2.6" fill="#6B4B35"/>
+      <rect x="18" y="48" width="44" height="26" rx="9" fill="#F2A05E"/>
+      <path d="M24 56 Q24 46 40 46 Q56 46 56 56 L58 86 L22 86 Z" fill="#F4FBF8"/>
+      <g clip-path="url(#boy-shirt)" fill="#7FD1B9">
+        <rect x="20" y="50" width="40" height="3.6"/><rect x="20" y="57" width="40" height="3.6"/><rect x="20" y="64" width="40" height="3.6"/>
+        <rect x="20" y="71" width="40" height="3.6"/><rect x="20" y="78" width="40" height="3.6"/>
+      </g>
+      <path d="M34 47 Q40 51 46 47" stroke="#7FD1B9" stroke-width="2" fill="none"/>
+      <path d="M54 52 L64 34" stroke="#F4FBF8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M55.6 49 L57.4 46 M58.6 44 L60.4 41 M61.6 39 L63.2 36" stroke="#7FD1B9" stroke-width="7" stroke-linecap="butt"/>
+      <circle cx="65" cy="31" r="4.8" fill="#FFE3CC"/>
+      <path d="M68 24 l3 -4 M62 23 l-1 -5 M72 30 l5 -1" stroke="#F2A05E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M27 52 L22 66" stroke="#F4FBF8" stroke-width="7" stroke-linecap="round"/>
+      <path d="M26.2 55 L25.2 58 M24.8 61 L23.8 64" stroke="#7FD1B9" stroke-width="7"/>
+      <circle cx="40" cy="31" r="16" fill="#FFE3CC"/>
+      <circle cx="24.5" cy="33" r="3.2" fill="#FFD6BA"/><circle cx="55.5" cy="33" r="3.2" fill="#FFD6BA"/>
+      <path d="M23 33 Q20 11 40 11 Q60 11 57 33 L55 33 Q55 27 54 24.5 L26 24.5 Q25 27 25 33 Z" fill="#6B4226"/>
+      <path d="M30 16 Q40 12.5 50 16" stroke="#8A5A3A" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M33 31 q2.5 -3 5 0 M42 31 q2.5 -3 5 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M35.5 36 Q40 44 44.5 36 Z" fill="#E8604E"/>
+      <circle cx="30" cy="37" r="3" fill="#F7A49A" opacity=".75"/><circle cx="50" cy="37" r="3" fill="#F7A49A" opacity=".75"/>
+      <use href="#passport-board" x="6" y="58" width="36" height="25" transform="rotate(6 24 72)"/>
+      <circle cx="22" cy="69" r="4.2" fill="#FFE3CC"/>
+    </symbol>
+    <!-- 탐험 여권 스탬프 판: 위에 '탐험 여권' 띠, 왼쪽에 초록 여권 수첩(나무 그림), 오른쪽에 도장 칸 -->
+    <symbol id="passport-board" viewBox="0 0 40 28">
+      <rect x="1" y="1" width="38" height="26" rx="3" fill="#FFF8E6" stroke="#D9C9A8" stroke-width="1.2"/>
+      <path d="M1 4 Q1 1 4 1 L36 1 Q39 1 39 4 L39 7.5 L1 7.5 Z" fill="#5BAE6E"/>
+      <text x="20" y="6.2" font-size="5" fill="#FFFFFF" text-anchor="middle" font-family="Gaegu, sans-serif" font-weight="700">탐험 여권</text>
+      <rect x="4" y="10" width="13" height="15" rx="1.6" fill="#4C9B5E"/>
+      <rect x="4" y="10" width="2" height="15" fill="#3E8450"/>
+      <circle cx="11.5" cy="15.5" r="3.2" fill="#A9D99A"/>
+      <rect x="10.8" y="17.5" width="1.4" height="3" fill="#8A5A33"/>
+      <rect x="7.5" y="22" width="8" height="1.2" rx=".6" fill="#F8C945"/>
+      <circle cx="24" cy="13.5" r="3.2" fill="#E26C9C"/><path d="M22.6 13.5 l1 1 l2 -2.2" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/>
+      <circle cx="33" cy="13.5" r="3.2" fill="#F2A05E"/><path d="M33 11.6 l.6 1.3 l1.4 .1 l-1.1 .9 l.4 1.4 l-1.3 -.8 l-1.3 .8 l.4 -1.4 l-1.1 -.9 l1.4 -.1 Z" fill="#fff"/>
+      <circle cx="24" cy="21.5" r="3.2" fill="none" stroke="#C9B99A" stroke-width=".9" stroke-dasharray="1.5 1.2"/>
+      <circle cx="33" cy="21.5" r="3.2" fill="none" stroke="#C9B99A" stroke-width=".9" stroke-dasharray="1.5 1.2"/>
+    </symbol>
+    <symbol id="kid-a" viewBox="0 0 60 80">
+      <ellipse cx="30" cy="78" rx="16" ry="2.5" fill="#000" opacity=".08"/>
+      <rect x="18" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="33" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="14" y="38" width="32" height="28" rx="12" fill="#F2A05E"/>
+      <circle cx="30" cy="26" r="15" fill="#FFE1C7"/>
+      <path d="M12 22 Q30 2 48 22 Z" fill="#F8C945"/>
+      <rect x="10" y="20" width="40" height="5" rx="2.5" fill="#E9B32F"/>
+      <circle cx="25" cy="29" r="1.9" fill="#4B3B2F"/><circle cx="35" cy="29" r="1.9" fill="#4B3B2F"/>
+      <path d="M27 34 q3 2.5 6 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="33" r="2.4" fill="#F7A49A" opacity=".7"/><circle cx="39" cy="33" r="2.4" fill="#F7A49A" opacity=".7"/>
+    </symbol>
+    <symbol id="kid-b" viewBox="0 0 60 80">
+      <ellipse cx="30" cy="78" rx="16" ry="2.5" fill="#000" opacity=".08"/>
+      <rect x="18" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="33" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="14" y="38" width="32" height="28" rx="12" fill="#5BAE6E"/>
+      <path d="M13 30 Q13 9 30 9 Q47 9 47 30 L47 40 L41 40 L41 26 L19 26 L19 40 L13 40 Z" fill="#C85A3C"/>
+      <circle cx="30" cy="27" r="13" fill="#FFE1C7"/>
+      <path d="M17 24 Q30 10 43 24 Q36 18 30 18 Q24 18 17 24 Z" fill="#C85A3C"/>
+      <circle cx="25" cy="29" r="1.9" fill="#4B3B2F"/><circle cx="35" cy="29" r="1.9" fill="#4B3B2F"/>
+      <path d="M27 34 q3 2.5 6 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="33" r="2.4" fill="#F7A49A" opacity=".7"/><circle cx="39" cy="33" r="2.4" fill="#F7A49A" opacity=".7"/>
+    </symbol>
+    <symbol id="kid-c" viewBox="0 0 60 80">
+      <ellipse cx="30" cy="78" rx="16" ry="2.5" fill="#000" opacity=".08"/>
+      <rect x="18" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="33" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
+      <rect x="14" y="38" width="32" height="28" rx="12" fill="#FFFFFF"/>
+      <rect x="14" y="48" width="32" height="5" fill="#AEDCEB"/>
+      <circle cx="30" cy="26" r="15" fill="#FFE1C7"/>
+      <path d="M15 24 Q16 9 30 9 Q44 9 45 24 Q38 16 30 16 Q22 16 15 24 Z" fill="#3E3029"/>
+      <circle cx="25" cy="29" r="1.9" fill="#4B3B2F"/><circle cx="35" cy="29" r="1.9" fill="#4B3B2F"/>
+      <path d="M27 34 q3 2.5 6 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M46 46 L54 30" stroke="#FFE1C7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M54 30 L54 14 L44 18 L54 22" fill="#EF8FA3"/>
+    </symbol>
+
+    <!-- 대전 5개 구 (통계청 2013 행정구역 경계를 단순하게 옮김, 지도 600px 기준 좌표) -->
+    <path id="gu-yuseong" d="M274,104 L257,130 L299,179 L287,245 L263,262 L240,262 L192,305 L176,339 L178,372 L128,453 L105,468 L40,432 L55,407 L56,348 L83,307 L90,182 L109,168 L158,168 L199,119 L208,48 L242,20 L264,36 L277,52 Z"/>
+    <path id="gu-daedeok" d="M407,148 L358,204 L349,246 L371,285 L290,317 L275,305 L263,262 L287,245 L299,179 L257,130 L274,104 L326,102 L352,115 L392,100 L428,116 Z"/>
+    <path id="gu-dong" d="M448,168 L488,171 L506,220 L461,235 L465,268 L426,337 L419,425 L402,478 L412,518 L374,546 L375,562 L336,601 L305,574 L335,516 L317,481 L330,461 L317,419 L356,399 L290,317 L371,285 L349,246 L358,204 L407,148 L427,194 Z"/>
+    <path id="gu-jung" d="M275,305 L290,317 L356,399 L317,419 L330,461 L317,481 L335,516 L305,574 L283,566 L250,494 L254,467 L228,453 L249,361 Z"/>
+    <path id="gu-seo" d="M263,262 L275,305 L249,361 L228,453 L213,459 L216,552 L165,620 L141,550 L106,534 L84,506 L105,468 L128,453 L178,372 L176,339 L192,305 L240,262 Z"/>
+    <g id="dj-all">
+      <use href="#gu-yuseong"/><use href="#gu-daedeok"/><use href="#gu-dong"/><use href="#gu-jung"/><use href="#gu-seo"/>
+    </g>
+  </defs>
+</svg>
+<svg class="scene" viewBox="0 0 1000 880">
+      <!-- 하늘 장식 -->
+      <use href="#cloud" x="10" y="28" width="130" height="49"/>
+      <use href="#cloud" x="850" y="20" width="140" height="53"/>
+      <use href="#balloon" x="760" y="70" width="26" height="52" style="color:#EF8FA3"/>
+      <use href="#balloon" x="786" y="58" width="24" height="48" style="color:#F8C945"/>
+      <use href="#balloon" x="150" y="90" width="22" height="44" style="color:#AEDCEB"/>
+      <!-- 작은 초록 언덕 -->
+      <g fill="#DCEFCB">
+        <path d="M260 250 q40 -34 80 0 Z"/><path d="M600 248 q30 -26 60 0 Z"/><path d="M40 190 q30 -24 60 0 Z"/>
+        <path d="M300 520 q50 -40 100 0 Z"/><path d="M610 548 q34 -28 68 0 Z"/><path d="M880 860 q50 -40 100 0 Z"/><path d="M20 870 q40 -30 80 0 Z"/>
+      </g>
+      <!-- 탐험 길: 넓은 연두 타일 길 (동해시 스탬프투어 느낌) -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <defs><path id="trail" d="M-10 336 C150 348 300 322 500 334 S800 348 900 336 C990 328 994 646 900 646 C800 646 650 630 500 642 S200 654 130 640 C70 628 40 572 96 528"/></defs>
+        <use href="#trail" stroke="#C8E6B0" stroke-width="80"/>
+        <use href="#trail" stroke="#FFFFFF" stroke-width="80" stroke-linecap="butt" stroke-dasharray="2.5 40"/>
+      </g>
+      <!-- 풀 포기 -->
+      <g stroke="#7BC47F" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M250 420 l4 -12 M258 420 l0 -16 M266 420 l-4 -12"/><path d="M640 410 l4 -12 M648 410 l0 -16 M656 410 l-4 -12"/>
+        <path d="M330 590 l4 -12 M338 590 l0 -16 M346 590 l-4 -12"/><path d="M960 760 l4 -12 M968 760 l0 -16 M976 760 l-4 -12"/>
+        <path d="M30 640 l4 -12 M38 640 l0 -16 M46 640 l-4 -12"/><path d="M700 240 l4 -12 M708 240 l0 -16 M716 240 l-4 -12"/>
+      </g>
+      <!-- 반짝이·낙서 -->
+      <path d="M300 120 c10 -14 22 4 12 10 c-10 6 -14 -12 2 -16 c14 -4 20 8 30 2" stroke="#5BAE6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M700 150 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 Z" fill="#F8C945"/>
+      <path d="M680 100 l3 -8 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 Z" fill="#EF8FA3"/>
+      <!-- 출발: 대전역과 기차 -->
+      <use href="#lm-station" x="16" y="214" width="124" height="96"/>
+      <use href="#lm-train" x="18" y="364" width="230" height="54"/>
+      <!-- ① 엑스포과학공원: 한빛탑 + 엑스포다리 -->
+      <path d="M210 312 C260 296 380 296 420 312 Z" fill="#AEDCEB"/>
+      <use href="#lm-hanbit" x="146" y="44" width="100" height="268"/>
+      <use href="#lm-expobridge" x="232" y="226" width="190" height="86"/>
+      <!-- ② 국립중앙과학관 -->
+      <use href="#lm-science" x="424" y="198" width="154" height="115"/>
+      <!-- ③ 한밭수목원 -->
+      <use href="#lm-arboretum" x="598" y="198" width="154" height="115"/>
+      <!-- ④ 장태산 메타세쿼이아 숲 -->
+      <use href="#lm-forest" x="782" y="124" width="188" height="188"/>
+      <!-- 가운데 오른쪽: 대전 먹거리 가게와 친구들 -->
+      <use href="#lm-stall" x="742" y="430" width="160" height="126"/>
+      <use href="#kid-a" x="912" y="420" width="56" height="75"/>
+      <use href="#kid-c" x="694" y="490" width="52" height="70"/>
+      <!-- ⑤ 뿌리공원 -->
+      <use href="#lm-ppuri" x="846" y="700" width="150" height="141"/>
+      <!-- ⑥ 대전오월드 -->
+      <use href="#lm-ferris" x="712" y="676" width="150" height="172"/>
+      <!-- ⑦ 상소동 산림욕장 돌탑 -->
+      <use href="#lm-stonetower" x="586" y="700" width="130" height="146"/>
+      <!-- ⑧ 대동하늘공원 풍차 -->
+      <use href="#lm-hillmill" x="436" y="688" width="160" height="160"/>
+      <!-- ⑨ 동춘당 -->
+      <use href="#lm-hanokpond" x="246" y="714" width="200" height="134"/>
+      <!-- ⑩ 계족산 황톳길 -->
+      <use href="#lm-gyejok" x="40" y="688" width="230" height="160"/>
+      <!-- 도착: 대청호 -->
+      <ellipse cx="112" cy="480" rx="98" ry="52" fill="#AEDCEB"/>
+      <path d="M50 478 q10 -7 20 0 t20 0 M120 494 q10 -7 20 0 t20 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <use href="#lm-boat" x="124" y="440" width="46" height="34"/>
+      <use href="#duck" x="70" y="456" width="24" height="17"/>
+      <use href="#duck" x="96" y="466" width="20" height="14"/>
+      <!-- 길 위 친구들 -->
+      <use href="#kid-b" x="378" y="296" width="44" height="59"/>
+      <!-- 꽃·풀숲 -->
+      <use href="#bush" x="250" y="440" width="60" height="29"/>
+      <use href="#bush" x="938" y="300" width="56" height="27"/>
+      <use href="#tree-yellow" x="238" y="380" width="34" height="48"/>
+     <use href="#tree-tall" x="6" y="780" width="24" height="60"/>
+    </svg>
+<div class="left">
+  <div class="sub">대전 한 바퀴, 우리 고장을 찾아 떠나요!</div>
+  <div class="t"><div class="l1"><i>대</i><i>전</i>&nbsp;<i>탐</i><i>험</i></div><div class="l2"><i>여</i><i>권</i></div></div>
+  <div class="desc">그림 지도에서 명소·축제 퀴즈를 풀고<br>탐험 여권에 도장을 모아요!</div>
+  <div class="chips"><span>🗺️ 그림 지도</span><span>✏️ 직접 쓰는 퀴즈</span><span>⭐ 도장 모으기</span></div>
+</div>
+</body></html>
