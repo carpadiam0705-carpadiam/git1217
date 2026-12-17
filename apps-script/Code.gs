@@ -18,7 +18,7 @@ var SHEET_QUESTIONS = '문제';
 var SHEET_RESULTS = '결과';
 
 var PLACE_HEADERS = ['장소ID', '장소이름', '짧은이름', '구분', '구', '소개', '지도X', '지도Y', '이름표', '사용'];
-var QUESTION_HEADERS = ['장소ID', '장소이름', '순서', '문제', '정답', '학습자료', '학습자료사진', '문제사진', '사용'];
+var QUESTION_HEADERS = ['장소ID', '장소이름', '순서', '문제', '정답', '학습자료', '학습자료사진', '문제사진', '사용', '힌트'];
 var RESULT_HEADERS = ['시각', '이름', '장소이름', '문제순서', '회차', '학생답', '정답여부'];
 var GU_LIST = ['동구', '중구', '서구', '유성구', '대덕구'];
 
@@ -111,7 +111,25 @@ function addMissingSamples_(ss) {
   var newQuestions = SAMPLE_QUESTIONS.filter(function (r) { return !questionKeys[r[0] + '#' + r[2]]; });
   appendRows_(questions, newQuestions, QUESTION_HEADERS.length);
 
+  // 예전에 만든 문제 줄에 힌트 칸이 비어 있으면 예시 힌트를 채워 줍니다. (선생님이 쓴 힌트는 그대로)
+  fillMissingHints_(questions);
+
   return { places: newPlaces.length, questions: newQuestions.length };
+}
+
+/** 힌트(J열)가 빈 문제 줄에 예시 힌트를 넣습니다. 장소ID+순서로 짝을 찾아요. */
+function fillMissingHints_(sheet) {
+  var last = sheet.getLastRow();
+  if (last < 2) return;
+  var hintCol = QUESTION_HEADERS.indexOf('힌트') + 1;
+  var sample = {};
+  SAMPLE_QUESTIONS.forEach(function (r) { sample[r[0] + '#' + r[2]] = r[hintCol - 1]; });
+  var rows = sheet.getRange(2, 1, last - 1, hintCol).getValues();
+  var hints = rows.map(function (r) {
+    var now = String(r[hintCol - 1] || '').trim();
+    return [now || sample[String(r[0]).trim() + '#' + Number(r[2])] || ''];
+  });
+  sheet.getRange(2, hintCol, hints.length, 1).setValues(hints);
 }
 
 function readKeys_(sheet, keyOf) {
@@ -180,12 +198,13 @@ function setupQuestionSheet_(ss) {
   sheet.getRange(2, 3, sheet.getMaxRows() - 1, 1).setDataValidation(orderRule);
 
   // 보기 좋게: 열 너비와 줄바꿈
-  var widths = [90, 140, 60, 360, 200, 420, 160, 160, 60];
+  var widths = [90, 140, 60, 360, 200, 420, 160, 160, 60, 360];
   for (var i = 0; i < widths.length; i++) {
     sheet.setColumnWidth(i + 1, widths[i]);
   }
   sheet.getRange('D:D').setWrap(true);
   sheet.getRange('F:F').setWrap(true);
+  sheet.getRange('J:J').setWrap(true); // 힌트: 한 번 틀리면 보여 주는 결정적 힌트
   sheet.getRange('C:C').setHorizontalAlignment('center');
   sheet.getRange('I:I').setHorizontalAlignment('center');
   sheet.getRange(1, 1, sheet.getMaxRows(), QUESTION_HEADERS.length).setVerticalAlignment('top');
