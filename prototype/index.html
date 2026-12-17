@@ -182,10 +182,12 @@
   .place-pin.fest .dot { background: var(--pink); }
   .place-pin.done .tag { background: var(--yellow); }
   .place-pin.done .dot { background: var(--orange); }
-  .place-pin:hover .tag, .place-pin:focus-visible .tag, .place-pin.hot .tag { transform: translateY(-2px) scale(1.04); }
-  /* 이름표에 마우스를 올리면 짝인 명소 그림도 함께 볼록 */
-  .map-box svg [data-spot] { transform-box: view-box; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), filter .2s; }
-  .map-box svg [data-spot].pop { transform: translateY(-5px) scale(1.22); filter: drop-shadow(0 4px 3px rgba(90, 70, 40, .25)); }
+  /* 명소 그림 + 이름표를 한 묶음(card)으로: 마우스를 올리면 함께 위로 볼록 */
+  .place-pin .pin-card { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .place-pin .art { width: 4em; height: 3em; margin-bottom: -.35em; overflow: visible; filter: drop-shadow(0 2px 2px rgba(90, 70, 40, .18)); }
+  .place-pin.dir-bottom .pin-card { flex-direction: column-reverse; transform-origin: 50% 0; }
+  .place-pin.dir-bottom .art { margin: -.35em 0 0; }
+  .place-pin:hover .pin-card, .place-pin:focus-visible .pin-card { transform: translateY(-4px) scale(1.08); }
   .place-pin.dir-bottom { flex-direction: column-reverse; transform: translate(-50%, -7px); }
   .place-pin.dir-left { flex-direction: row; transform: translate(calc(-100% + 7px), -50%); }
   .place-pin.dir-right { flex-direction: row-reverse; transform: translate(-7px, -50%); }
@@ -608,6 +610,59 @@
       <path d="M36 14 C40 10 44 10 48 14 L42 18 Z" fill="#fff" opacity=".7"/>
     </symbol>
     <!-- 탐험 친구들 (이 앱을 위해 새로 그린 아이) -->
+    <!-- 탐험하는 여학생: 양갈래 머리, 모자, 배낭, 지도를 펼쳐 듦 (오른쪽을 봄) -->
+    <symbol id="explorer-girl" viewBox="0 0 80 100">
+      <ellipse cx="38" cy="97" rx="22" ry="3" fill="#000" opacity=".08"/>
+      <rect x="10" y="44" width="16" height="26" rx="6" fill="#B07A4A"/>
+      <rect x="12" y="48" width="12" height="8" rx="3" fill="#9A6538"/>
+      <rect x="27" y="78" width="9" height="17" rx="4" fill="#5A4A3E"/>
+      <rect x="40" y="78" width="9" height="17" rx="4" fill="#5A4A3E"/>
+      <ellipse cx="31" cy="95" rx="7" ry="3" fill="#E26C9C"/><ellipse cx="45" cy="95" rx="7" ry="3" fill="#E26C9C"/>
+      <path d="M22 52 Q22 42 38 42 Q54 42 54 52 L57 82 L19 82 Z" fill="#F2A05E"/>
+      <path d="M24 48 L28 70" stroke="#8A5A33" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="38" cy="28" r="15" fill="#FFE1C7"/>
+      <circle cx="21" cy="30" r="6" fill="#5A3A2A"/><circle cx="55" cy="30" r="6" fill="#5A3A2A"/>
+      <path d="M16 31 Q13 40 19 44" stroke="#5A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M60 31 Q63 40 57 44" stroke="#5A3A2A" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="30" r="2" fill="#E26C9C"/><circle cx="55" cy="30" r="2" fill="#E26C9C"/>
+      <path d="M23 24 Q38 10 53 24 Q46 20 38 21 Q30 20 23 24 Z" fill="#5A3A2A"/>
+      <path d="M19 22 Q38 0 57 22 Z" fill="#F8C945"/>
+      <rect x="15" y="19" width="46" height="5" rx="2.5" fill="#E9B32F"/>
+      <circle cx="51" cy="12" r="3" fill="#E26C9C"/>
+      <circle cx="35" cy="30" r="2" fill="#4B3B2F"/><circle cx="45" cy="30" r="2" fill="#4B3B2F"/>
+      <path d="M37 35 q3 3 6 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="30" cy="34" r="2.4" fill="#F7A49A" opacity=".7"/><circle cx="50" cy="34" r="2.4" fill="#F7A49A" opacity=".7"/>
+      <path d="M46 54 L64 50 L78 56 L78 74 L64 68 L46 72 Z" fill="#FFF8E6" stroke="#D9C9A8" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M64 50 L64 68" stroke="#D9C9A8" stroke-width="1.5"/>
+      <path d="M50 66 Q55 58 60 62" stroke="#5BAE6E" stroke-width="2" fill="none" stroke-dasharray="2 2"/>
+      <path d="M67 66 Q71 58 75 60" stroke="#5BAE6E" stroke-width="2" fill="none" stroke-dasharray="2 2"/>
+      <circle cx="75" cy="60" r="2" fill="#E26C9C"/>
+      <circle cx="47" cy="63" r="4" fill="#FFE1C7"/><circle cx="77" cy="64" r="4" fill="#FFE1C7"/>
+    </symbol>
+    <!-- 탐험하는 남학생: 탐험 모자, 배낭, 쌍안경, 손을 들어 가리킴 (왼쪽을 봄) -->
+    <symbol id="explorer-boy" viewBox="0 0 80 100">
+      <ellipse cx="42" cy="97" rx="22" ry="3" fill="#000" opacity=".08"/>
+      <rect x="54" y="44" width="16" height="26" rx="6" fill="#4E8DB0"/>
+      <rect x="56" y="48" width="12" height="8" rx="3" fill="#3E7898"/>
+      <rect x="31" y="78" width="9" height="17" rx="4" fill="#C9A676"/>
+      <rect x="44" y="78" width="9" height="17" rx="4" fill="#C9A676"/>
+      <ellipse cx="35" cy="95" rx="7" ry="3" fill="#6B4B35"/><ellipse cx="49" cy="95" rx="7" ry="3" fill="#6B4B35"/>
+      <path d="M26 52 Q26 42 42 42 Q58 42 58 52 L60 80 L24 80 Z" fill="#5BAE6E"/>
+      <path d="M56 48 L52 70" stroke="#2F6E8E" stroke-width="3" stroke-linecap="round"/>
+      <path d="M33 45 L42 58 L51 45" stroke="#5A4A3E" stroke-width="1.6" fill="none"/>
+      <rect x="35" y="56" width="6" height="8" rx="2" fill="#4B3B2F"/><rect x="43" y="56" width="6" height="8" rx="2" fill="#4B3B2F"/>
+      <circle cx="42" cy="28" r="15" fill="#FFE1C7"/>
+      <path d="M28 25 Q30 15 42 15 Q54 15 56 25 Q48 20 42 21 Q36 20 28 25 Z" fill="#3E3029"/>
+      <path d="M22 22 Q42 4 62 22 Z" fill="#D8C08E"/>
+      <ellipse cx="42" cy="22" rx="24" ry="4" fill="#C8AE78"/>
+      <rect x="26" y="17" width="32" height="4" fill="#8A6A44"/>
+      <circle cx="37" cy="30" r="2" fill="#4B3B2F"/><circle cx="47" cy="30" r="2" fill="#4B3B2F"/>
+      <path d="M38 35 q3 3 6 0" stroke="#4B3B2F" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <circle cx="32" cy="34" r="2.4" fill="#F7A49A" opacity=".7"/><circle cx="52" cy="34" r="2.4" fill="#F7A49A" opacity=".7"/>
+      <path d="M28 50 L12 34" stroke="#5BAE6E" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="11" cy="33" r="4.5" fill="#FFE1C7"/>
+      <path d="M9 30 L4 24" stroke="#FFE1C7" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
     <symbol id="kid-a" viewBox="0 0 60 80">
       <ellipse cx="30" cy="78" rx="16" ry="2.5" fill="#000" opacity=".08"/>
       <rect x="18" y="62" width="9" height="14" rx="4" fill="#5A4A3E"/>
@@ -788,9 +843,9 @@
         <!-- 대청호 -->
         <path d="M512,52 C548,38 598,52 604,92 C610,128 584,150 556,142 C536,136 528,116 514,104 C496,90 492,62 512,52 Z" fill="#AEDCEB"/>
         <text x="560" y="84" font-size="22" fill="#4C93AC" text-anchor="middle" font-family="Gaegu, sans-serif" font-weight="700">대청호</text>
-        <use href="#lm-boat" x="520" y="96" width="30" height="23" data-spot="f-daecheong"/>
-        <use href="#duck" x="566" y="114" width="18" height="13" data-spot="f-daecheong"/>
-        <use href="#duck" x="584" y="120" width="15" height="11" data-spot="f-daecheong"/>
+        <use href="#lm-boat" x="520" y="96" width="30" height="23"/>
+        <use href="#duck" x="566" y="114" width="18" height="13"/>
+        <use href="#duck" x="584" y="120" width="15" height="11"/>
 
         <!-- 다섯 구: 파스텔 면 + 물방울 무늬 + 흰 틈 -->
         <use href="#gu-yuseong" fill="#CFE9BC"/>
@@ -810,36 +865,25 @@
 
         <!-- 구마다 명소 그림 (이름표와 겹치지 않는 자리) -->
         <!-- 유성구: 한빛탑, 국립중앙과학관, 유성 온천, 마을 -->
-        <use href="#lm-hanbit" x="226" y="28" width="36" height="112" data-spot="expo f-bread"/>
+        <use href="#lm-hanbit" x="226" y="28" width="36" height="112"/>
         <use href="#tree-tall" x="206" y="96" width="18" height="44"/>
         <use href="#tree-round" x="262" y="104" width="22" height="30"/>
-        <use href="#lm-science" x="102" y="166" width="86" height="64" data-spot="science"/>
         <use href="#tree-tall" x="92" y="196" width="16" height="38"/>
         <use href="#house" x="122" y="372" width="30" height="26"/>
         <use href="#house" x="150" y="384" width="24" height="20"/>
-        <use href="#lm-onsen" x="56" y="352" width="58" height="48" data-spot="f-onchun"/>
         <use href="#tree-yellow" x="68" y="404" width="22" height="30"/>
         <use href="#tree-round" x="128" y="412" width="22" height="30"/>
         <use href="#bush" x="58" y="300" width="34" height="16"/>
         <!-- 대덕구: 계족산 황톳길, 동춘당 -->
-        <use href="#lm-gyejok" x="274" y="104" width="62" height="44" data-spot="gyejok"/>
-        <use href="#lm-hanokpond" x="292" y="222" width="54" height="36" data-spot="dongchun"/>
         <use href="#tree-tall" x="398" y="120" width="16" height="38"/>
         <use href="#tree-round" x="364" y="182" width="22" height="30"/>
         <!-- 동구: 대동하늘공원 풍차, 대전역, 상소동 돌탑 -->
-        <use href="#lm-hillmill" x="420" y="182" width="68" height="68" data-spot="daedong"/>
-        <use href="#lm-station" x="362" y="376" width="62" height="48" data-spot="f-dongrak"/>
         <use href="#house" x="386" y="290" width="26" height="22"/>
         <use href="#tree-yellow" x="420" y="286" width="20" height="28"/>
-        <use href="#lm-stonetower" x="320" y="560" width="34" height="38" data-spot="sangso"/>
         <use href="#tree-tall" x="392" y="500" width="16" height="38"/>
         <!-- 중구: 오월드 관람차, 뿌리공원 -->
-        <use href="#lm-ferris" x="274" y="326" width="46" height="52" data-spot="oworld"/>
-        <use href="#lm-ppuri" x="260" y="500" width="54" height="50" data-spot="ppuri f-hyo"/>
         <use href="#tree-round" x="318" y="440" width="22" height="30"/>
         <!-- 서구: 한밭수목원, 장태산 메타세쿼이아, 마을 -->
-        <use href="#lm-arboretum" x="176" y="346" width="62" height="46" data-spot="hanbat f-art"/>
-        <use href="#lm-forest" x="94" y="496" width="58" height="58" data-spot="jangtae"/>
         <use href="#house" x="196" y="432" width="26" height="22"/>
         <use href="#house" x="206" y="452" width="22" height="19"/>
         <use href="#tree-yellow" x="214" y="490" width="20" height="28"/>
@@ -859,7 +903,7 @@
           <text x="566" y="214" font-size="20" fill="#8C7B6B">“대청호와 계족산”</text><text x="566" y="234" font-size="16" fill="#B5A693">대덕구</text>
           <text x="566" y="276" font-size="20" fill="#8C7B6B">“대전역이 있어요”</text><text x="566" y="296" font-size="16" fill="#B5A693">동구</text>
           <text x="66" y="580" font-size="20" fill="#8C7B6B">“대전시청이</text><text x="66" y="600" font-size="20" fill="#8C7B6B">있어요”</text><text x="66" y="620" font-size="16" fill="#B5A693">서구</text>
-          <text x="250" y="612" font-size="20" fill="#8C7B6B">“대전의 옛 중심가”</text><text x="250" y="632" font-size="16" fill="#B5A693">중구</text>
+          <text x="300" y="620" font-size="20" fill="#8C7B6B">“대전의 옛 중심가”</text><text x="300" y="639" font-size="16" fill="#B5A693">중구</text>
         </g>
         <!-- 손글씨 큰 제목 -->
         <g font-family="Gaegu, sans-serif" font-weight="700" fill="#4B3B2F" pointer-events="none">
@@ -882,8 +926,9 @@
         <use href="#tree-yellow" x="486" y="300" width="24" height="34"/>
         <use href="#bush" x="14" y="250" width="50" height="24"/>
         <use href="#bush" x="600" y="600" width="38" height="18"/>
-        <use href="#kid-a" x="594" y="306" width="40" height="52"/>
-        <use href="#kid-b" x="2" y="292" width="40" height="54"/>
+        <!-- 좌우: 함께 탐험하는 남녀 학생 (서로 마주 보며 지도 쪽을 향함) -->
+        <use href="#explorer-boy" x="578" y="372" width="58" height="72"/>
+        <use href="#explorer-girl" x="-6" y="366" width="64" height="80"/>
         <use href="#lm-train" x="372" y="612" width="110" height="26"/>
       </svg>
       <div id="pins"></div>
@@ -1178,27 +1223,14 @@ function renderHome() {
     b.style.left = (p.x / MAP_SIZE * 100) + '%';
     b.style.top = (p.y / MAP_SIZE * 100) + '%';
     b.setAttribute('aria-label', p.gu + ' ' + p.name + (done ? ', 도장 받음. 다시 풀 수 있어요.' : ', 퀴즈 시작'));
-    b.innerHTML = '<span class="tag"><span class="ico" aria-hidden="true">' + (done ? '⭐' : (p.type === 'festival' ? '🎉' : '🌳')) +
-      '</span><span></span></span><span class="stem"></span><span class="dot"></span>';
+    b.innerHTML = '<span class="pin-card"><svg class="art" aria-hidden="true"><use href="#' + artId(p.art) + '" width="100%" height="100%"/></svg><span class="tag"><span class="ico" aria-hidden="true">' + (done ? '⭐' : (p.type === 'festival' ? '🎉' : '🌳')) +
+      '</span><span></span></span></span><span class="stem"></span><span class="dot"></span>';
     b.querySelector('.tag span:last-child').textContent = p.short || p.name;
     b.addEventListener('click', function () { startQuiz(p.id); });
-    ['mouseenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { popArt(p.id, true); }); });
-    ['mouseleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { popArt(p.id, false); }); });
     box.appendChild(b);
   });
   renderMiniStamps();
 }
-// 이름표에 마우스를 올리면 짝인 명소 그림도 볼록 (data-spot 에 장소ID)
-function popArt(id, on) {
-  document.querySelectorAll('.map-box svg [data-spot]').forEach(function (el) {
-    if (!el.style.transformOrigin) { // 그림 아래 가운데를 기준으로 위로 볼록
-      var b = el.getBBox();
-      el.style.transformOrigin = (b.x + b.width / 2) + 'px ' + (b.y + b.height) + 'px';
-    }
-    if ((' ' + el.getAttribute('data-spot') + ' ').indexOf(' ' + id + ' ') >= 0) el.classList.toggle('pop', on);
-  });
-}
-
 // 명소 그림 이름(시트 '그림' 칸) → 그림 조각
 var ART = {
   '한빛탑': 'lm-expo', '과학관': 'lm-science', '수목원': 'lm-arboretum', '메타세쿼이아': 'lm-forest',
